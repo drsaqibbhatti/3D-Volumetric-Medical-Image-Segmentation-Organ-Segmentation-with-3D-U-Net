@@ -1,0 +1,52 @@
+project:
+  name: med3d_unet_organ_segmentation
+  seed: 42
+  output_dir: outputs
+
+data:
+  train_images_dir: dataset/imagesTr
+  train_labels_dir: dataset/labelsTr
+  val_images_dir: dataset/imagesVal
+  val_labels_dir: dataset/labelsVal
+  target_spacing: [1.5, 1.5, 1.5]
+  orientation: RAS
+  intensity_window: [-1000, 1000]
+  normalize: zscore
+  patch_size: [96, 96, 96]
+  samples_per_volume: 4
+  foreground_oversample_prob: 0.6
+  num_classes: 2
+
+model:
+  in_channels: 1
+  out_channels: 2
+  base_channels: 32
+  depth: 4
+  dropout: 0.1
+
+training:
+  epochs: 100
+  batch_size: 1
+  num_workers: 2
+  learning_rate: 0.0002
+  weight_decay: 0.00001
+  amp: true
+  device: cuda
+  save_every: 10
+  early_stopping_patience: 20
+
+inference:
+  sliding_window: true
+  roi_size: [96, 96, 96]
+  overlap: 0.5
+  threshold: 0.5
+
+augmentation:
+  random_flip: true
+  intensity_jitter: true
+  gaussian_noise: true
+  elastic_deformation: false
+
+mesh:
+  level: 0.5
+  smooth_iterations: 0
